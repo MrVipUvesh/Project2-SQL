@@ -67,8 +67,12 @@ ON c.CustomerID = o.CustomerID;
 
 -- FULL OUTER JOIN
 SELECT * FROM Customers c
-FULL OUTER JOIN Orders o
+INNER JOIN Orders o
 ON c.CustomerID = o.CustomerID;
+UNION
+SELECT * FROM Orders o
+INNER JOIN Customers c
+ON o.CustomerID = c.CustomerID;
 
 -- Subquery to find customers who have placed orders worth more than the average amount:
 SELECT c.CustomerID, c.FirstName, c.LastName, o.TotalAmount FROM Customers c
